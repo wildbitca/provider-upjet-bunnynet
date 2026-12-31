@@ -21,7 +21,7 @@ func (mg *Script) GetTerraformResourceType() string {
 
 // GetConnectionDetailsMapping for this Script
 func (tr *Script) GetConnectionDetailsMapping() map[string]string {
-	return nil
+	return map[string]string{"deployment_key": "status.atProvider.deploymentKey"}
 }
 
 // GetObservation of this Script

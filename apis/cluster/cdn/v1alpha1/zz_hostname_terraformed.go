@@ -21,7 +21,7 @@ func (mg *Hostname) GetTerraformResourceType() string {
 
 // GetConnectionDetailsMapping for this Hostname
 func (tr *Hostname) GetConnectionDetailsMapping() map[string]string {
-	return nil
+	return map[string]string{"certificate_key": "certificateKeySecretRef"}
 }
 
 // GetObservation of this Hostname

@@ -286,6 +286,11 @@ func (in *ZoneInitParameters) DeepCopyInto(out *ZoneInitParameters) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.FtpEnabled != nil {
+		in, out := &in.FtpEnabled, &out.FtpEnabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.Name != nil {
 		in, out := &in.Name, &out.Name
 		*out = new(string)
@@ -309,6 +314,11 @@ func (in *ZoneInitParameters) DeepCopyInto(out *ZoneInitParameters) {
 	}
 	if in.Rewrite404To200 != nil {
 		in, out := &in.Rewrite404To200, &out.Rewrite404To200
+		*out = new(bool)
+		**out = **in
+	}
+	if in.SftpEnabled != nil {
+		in, out := &in.SftpEnabled, &out.SftpEnabled
 		*out = new(bool)
 		**out = **in
 	}
@@ -379,6 +389,11 @@ func (in *ZoneObservation) DeepCopyInto(out *ZoneObservation) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.FtpEnabled != nil {
+		in, out := &in.FtpEnabled, &out.FtpEnabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.Hostname != nil {
 		in, out := &in.Hostname, &out.Hostname
 		*out = new(string)
@@ -420,6 +435,11 @@ func (in *ZoneObservation) DeepCopyInto(out *ZoneObservation) {
 		*out = new(bool)
 		**out = **in
 	}
+	if in.SftpEnabled != nil {
+		in, out := &in.SftpEnabled, &out.SftpEnabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.Type != nil {
 		in, out := &in.Type, &out.Type
 		*out = new(string)
@@ -450,6 +470,11 @@ func (in *ZoneParameters) DeepCopyInto(out *ZoneParameters) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.FtpEnabled != nil {
+		in, out := &in.FtpEnabled, &out.FtpEnabled
+		*out = new(bool)
+		**out = **in
+	}
 	if in.Name != nil {
 		in, out := &in.Name, &out.Name
 		*out = new(string)
@@ -473,6 +498,11 @@ func (in *ZoneParameters) DeepCopyInto(out *ZoneParameters) {
 	}
 	if in.Rewrite404To200 != nil {
 		in, out := &in.Rewrite404To200, &out.Rewrite404To200
+		*out = new(bool)
+		**out = **in
+	}
+	if in.SftpEnabled != nil {
+		in, out := &in.SftpEnabled, &out.SftpEnabled
 		*out = new(bool)
 		**out = **in
 	}

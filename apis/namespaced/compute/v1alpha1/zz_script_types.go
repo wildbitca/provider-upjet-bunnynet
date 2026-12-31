@@ -34,10 +34,6 @@ type ScriptObservation struct {
 	// The code of the script.
 	Content *string `json:"content,omitempty" tf:"content,omitempty"`
 
-	// (String) The deployment key for the script.
-	// The deployment key for the script.
-	DeploymentKey *string `json:"deploymentKey,omitempty" tf:"deployment_key,omitempty"`
-
 	// (Number) The ID of the script.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 

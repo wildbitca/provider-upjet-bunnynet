@@ -65,11 +65,20 @@ spec:
                       (String) The certificate for the hostname, in PEM format. Important: the Bunny API will not return the certificate data, so you'll have to make sure you're importing the correct certificate.
                       The certificate for the hostname, in PEM format. ***Important***: the Bunny API will not return the certificate data, so you'll have to make sure you're importing the correct certificate.
                     type: string
-                  certificateKey:
+                  certificateKeySecretRef:
                     description: |-
-                      (String) The certificate private key for the hostname, in PEM format. Important: the Bunny API will not return the certificate key, so you'll have to make sure you're importing the correct certificate key.
+                      (String, Sensitive) The certificate private key for the hostname, in PEM format. Important: the Bunny API will not return the certificate key, so you'll have to make sure you're importing the correct certificate key.
                       The certificate private key for the hostname, in PEM format. ***Important***: the Bunny API will not return the certificate key, so you'll have to make sure you're importing the correct certificate key.
-                    type: string
+                    properties:
+                      key:
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
                   forceSsl:
                     description: |-
                       (Boolean) Indicates whether SSL should be enforced for the hostname.
@@ -109,11 +118,20 @@ spec:
                       (String) The certificate for the hostname, in PEM format. Important: the Bunny API will not return the certificate data, so you'll have to make sure you're importing the correct certificate.
                       The certificate for the hostname, in PEM format. ***Important***: the Bunny API will not return the certificate data, so you'll have to make sure you're importing the correct certificate.
                     type: string
-                  certificateKey:
+                  certificateKeySecretRef:
                     description: |-
-                      (String) The certificate private key for the hostname, in PEM format. Important: the Bunny API will not return the certificate key, so you'll have to make sure you're importing the correct certificate key.
+                      (String, Sensitive) The certificate private key for the hostname, in PEM format. Important: the Bunny API will not return the certificate key, so you'll have to make sure you're importing the correct certificate key.
                       The certificate private key for the hostname, in PEM format. ***Important***: the Bunny API will not return the certificate key, so you'll have to make sure you're importing the correct certificate key.
-                    type: string
+                    properties:
+                      key:
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    type: object
                   forceSsl:
                     description: |-
                       (Boolean) Indicates whether SSL should be enforced for the hostname.
@@ -211,11 +229,6 @@ spec:
                     description: |-
                       (String) The certificate for the hostname, in PEM format. Important: the Bunny API will not return the certificate data, so you'll have to make sure you're importing the correct certificate.
                       The certificate for the hostname, in PEM format. ***Important***: the Bunny API will not return the certificate data, so you'll have to make sure you're importing the correct certificate.
-                    type: string
-                  certificateKey:
-                    description: |-
-                      (String) The certificate private key for the hostname, in PEM format. Important: the Bunny API will not return the certificate key, so you'll have to make sure you're importing the correct certificate key.
-                      The certificate private key for the hostname, in PEM format. ***Important***: the Bunny API will not return the certificate key, so you'll have to make sure you're importing the correct certificate key.
                     type: string
                   forceSsl:
                     description: |-

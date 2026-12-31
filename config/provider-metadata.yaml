@@ -209,7 +209,7 @@ resources:
                 }
         argumentDocs:
             content: (String) The code of the script.
-            deployment_key: (String) The deployment key for the script.
+            deployment_key: (String, Sensitive) The deployment key for the script.
             id: (Number) The ID of the script.
             name: (String) The name of the script.
             release: (String) The current release identifier for the script.
@@ -531,6 +531,7 @@ resources:
             forward_host_header: (Boolean) Indicates whether the current hostname is forwarded to the origin.
             host_header: (String) The host header that will be sent to the origin.
             id: (Number) The unique ID of the pull zone.
+            ip_family: '(String) Options: DualStack, DualStackPreferIPv6, IPv4Only, IPv6Only'
             limit_after: (Number) The amount of data after the rate limit will be activated.
             limit_bandwidth: (Number) The maximum bandwidth limit in bytes.
             limit_burst: (Number) Excessive requests are delayed until their number exceeds the maximum burst size.
@@ -546,7 +547,7 @@ resources:
             log_forward_port: (Number) The port number for log forwarding.
             log_forward_protocol: '(String) Options: DataDog, TCP, TCPEncrypted, UDP'
             log_forward_server: (String) The server address for log forwarding.
-            log_forward_token: (String) The token used for log forwarding authentication.
+            log_forward_token: (String, Sensitive) The token used for log forwarding authentication.
             log_storage_enabled: (Boolean) Indicates whether log storage is enabled.
             log_storage_zone: (Number) The storage zone ID for log storage.
             middleware_script: (Number) The ID of the compute script used as a middleware.
@@ -585,7 +586,7 @@ resources:
             s3_auth_enabled: (Boolean) Indicates whether requests to origin will be signed with AWS Signature Version 4.
             s3_auth_key: (String) The access key used to authenticate the requests.
             s3_auth_region: (String) The region name of the bucket used to authenticate the requests.
-            s3_auth_secret: (String) The secret key used to authenticate the requests.
+            s3_auth_secret: (String, Sensitive) The secret key used to authenticate the requests.
             safehop_connection_timeout: (Number) The amount of seconds to wait when connecting to the origin. Otherwise the request will fail or retry.
             safehop_enabled: (Boolean)
             safehop_response_timeout: (Number) The amount of seconds to wait when waiting for the origin reply. Otherwise the request will fail or retry.
@@ -726,7 +727,7 @@ resources:
                 pullzone: bunnynet_pullzone.example.id
         argumentDocs:
             certificate: '(String) The certificate for the hostname, in PEM format. Important: the Bunny API will not return the certificate data, so you''ll have to make sure you''re importing the correct certificate.'
-            certificate_key: '(String) The certificate private key for the hostname, in PEM format. Important: the Bunny API will not return the certificate key, so you''ll have to make sure you''re importing the correct certificate key.'
+            certificate_key: '(String, Sensitive) The certificate private key for the hostname, in PEM format. Important: the Bunny API will not return the certificate key, so you''ll have to make sure you''re importing the correct certificate key.'
             force_ssl: (Boolean) Indicates whether SSL should be enforced for the hostname.
             id: (Number) The unique ID of the hostname.
             is_internal: (Boolean) Indicates whether the hostname is internal (in the CDN domain) or provided by the user.
@@ -995,6 +996,7 @@ resources:
         argumentDocs:
             custom_404_file_path: (String) The file path for a custom 404 error page.
             date_modified: (String) The date when the zone was last modified.
+            ftp_enabled: (Boolean) Indicates whether the storage zone can be accessed over FTP. When not set, new storage zones have FTP disabled and existing storage zones keep their current setting.
             hostname: (String) The hostname for accessing the storage zone over HTTP API.
             hostname_s3: (String) The hostname for accessing the storage zone over S3.
             id: (Number) The ID of the storage zone.
@@ -1004,6 +1006,7 @@ resources:
             region: (String) The region where the storage zone is located.
             replication_regions: (Set of String) A set of regions for data replication.
             rewrite_404_to_200: (Boolean) Indicates whether to rewrite 404 errors to 200 status.
+            sftp_enabled: (Boolean) Indicates whether the storage zone can be accessed over SFTP. When not set, new storage zones have SFTP disabled and existing storage zones keep their current setting.
             type: '(String) Options: S3, Standard'
             zone_tier: '(String) Options: Edge, Standard'
         importStatements:

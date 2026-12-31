@@ -32,6 +32,9 @@ upstream, which changes the CRD shape, so the next release is a major one.
   `originshieldEnabled`, and `origin.forwardHostHeader: true` on a storage zone
   origin. These are Terraform configuration validators; avoid both
   combinations.
+- Dependencies shipping since `v1.1.1`: `crossplane-runtime` 2.4.3 to 2.5.0,
+  `crossplane/apis` 2.4.3 to 2.6.0-rc.0, `k8s.io/*` 0.37.2 to 0.37.3, and the
+  `alpine` base image 3.23.3 to 3.24.4.
 
 ### Backwards compatibility breaks
 
@@ -44,6 +47,9 @@ Applies to both the cluster-scoped and namespaced APIs:
   leaves `status.atProvider`.
 - `Script` (compute): `status.atProvider.deploymentKey` is removed; read it from
   the connection secret (`writeConnectionSecretToRef`).
+- `Pullzone`: `tokenAuthIpValidation: true` now requires `routing.ipFamily` to be
+  `IPv4Only` or `IPv6Only`. The default, `DualStack`, is rejected by a new
+  upstream validator.
 
 ### Migration
 
@@ -52,6 +58,12 @@ and reference it with the matching `*SecretRef` field. The old fields are pruned
 from stored objects. Upstream defaults `s3_auth_secret` and `certificate_key` to
 an empty string, so a resource that sets `s3AuthSecret` or `certificateKey` and
 is not migrated can have the remote value cleared.
+
+For each `Pullzone` with `tokenAuthIpValidation: true`, set
+`spec.forProvider.routing.ipFamily` to `IPv4Only` or `IPv6Only` right after
+upgrading (the field does not exist in `v1.1.1`), or set
+`tokenAuthIpValidation: false` to stay on `DualStack`. The resource does not
+reconcile until you do one of the two.
 
 ## [1.0.0] - 2026-10-29
 

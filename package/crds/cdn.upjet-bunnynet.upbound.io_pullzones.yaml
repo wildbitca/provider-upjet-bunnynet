@@ -296,11 +296,25 @@ spec:
                       (String) The server address for log forwarding.
                       The server address for log forwarding.
                     type: string
-                  logForwardToken:
+                  logForwardTokenSecretRef:
                     description: |-
-                      (String) The token used for log forwarding authentication.
+                      (String, Sensitive) The token used for log forwarding authentication.
                       The token used for log forwarding authentication.
-                    type: string
+                    properties:
+                      key:
+                        description: The key to select.
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                      namespace:
+                        description: Namespace of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    - namespace
+                    type: object
                   logStorageEnabled:
                     description: |-
                       (Boolean) Indicates whether log storage is enabled.
@@ -554,6 +568,11 @@ spec:
                           type: string
                         type: array
                         x-kubernetes-list-type: set
+                      ipFamily:
+                        description: |-
+                          (String) Options: DualStack, DualStackPreferIPv6, IPv4Only, IPv6Only
+                          Options: `DualStack`, `DualStackPreferIPv6`, `IPv4Only`, `IPv6Only`
+                        type: string
                       redirectedCountries:
                         description: |-
                           letter Alpha2 ISO codes. Traffic from a redirected country will connect to the cheapest possible node in North America or Europe.
@@ -591,11 +610,25 @@ spec:
                       (String) The region name of the bucket used to authenticate the requests.
                       The region name of the bucket used to authenticate the requests.
                     type: string
-                  s3AuthSecret:
+                  s3AuthSecretSecretRef:
                     description: |-
-                      (String) The secret key used to authenticate the requests.
+                      (String, Sensitive) The secret key used to authenticate the requests.
                       The secret key used to authenticate the requests.
-                    type: string
+                    properties:
+                      key:
+                        description: The key to select.
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                      namespace:
+                        description: Namespace of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    - namespace
+                    type: object
                   safehopConnectionTimeout:
                     description: |-
                       (Number) The amount of seconds to wait when connecting to the origin. Otherwise the request will fail or retry.
@@ -911,11 +944,25 @@ spec:
                       (String) The server address for log forwarding.
                       The server address for log forwarding.
                     type: string
-                  logForwardToken:
+                  logForwardTokenSecretRef:
                     description: |-
-                      (String) The token used for log forwarding authentication.
+                      (String, Sensitive) The token used for log forwarding authentication.
                       The token used for log forwarding authentication.
-                    type: string
+                    properties:
+                      key:
+                        description: The key to select.
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                      namespace:
+                        description: Namespace of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    - namespace
+                    type: object
                   logStorageEnabled:
                     description: |-
                       (Boolean) Indicates whether log storage is enabled.
@@ -1169,6 +1216,11 @@ spec:
                           type: string
                         type: array
                         x-kubernetes-list-type: set
+                      ipFamily:
+                        description: |-
+                          (String) Options: DualStack, DualStackPreferIPv6, IPv4Only, IPv6Only
+                          Options: `DualStack`, `DualStackPreferIPv6`, `IPv4Only`, `IPv6Only`
+                        type: string
                       redirectedCountries:
                         description: |-
                           letter Alpha2 ISO codes. Traffic from a redirected country will connect to the cheapest possible node in North America or Europe.
@@ -1206,11 +1258,25 @@ spec:
                       (String) The region name of the bucket used to authenticate the requests.
                       The region name of the bucket used to authenticate the requests.
                     type: string
-                  s3AuthSecret:
+                  s3AuthSecretSecretRef:
                     description: |-
-                      (String) The secret key used to authenticate the requests.
+                      (String, Sensitive) The secret key used to authenticate the requests.
                       The secret key used to authenticate the requests.
-                    type: string
+                    properties:
+                      key:
+                        description: The key to select.
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                      namespace:
+                        description: Namespace of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    - namespace
+                    type: object
                   safehopConnectionTimeout:
                     description: |-
                       (Number) The amount of seconds to wait when connecting to the origin. Otherwise the request will fail or retry.
@@ -1617,11 +1683,6 @@ spec:
                       (String) The server address for log forwarding.
                       The server address for log forwarding.
                     type: string
-                  logForwardToken:
-                    description: |-
-                      (String) The token used for log forwarding authentication.
-                      The token used for log forwarding authentication.
-                    type: string
                   logStorageEnabled:
                     description: |-
                       (Boolean) Indicates whether log storage is enabled.
@@ -1875,6 +1936,11 @@ spec:
                           type: string
                         type: array
                         x-kubernetes-list-type: set
+                      ipFamily:
+                        description: |-
+                          (String) Options: DualStack, DualStackPreferIPv6, IPv4Only, IPv6Only
+                          Options: `DualStack`, `DualStackPreferIPv6`, `IPv4Only`, `IPv6Only`
+                        type: string
                       redirectedCountries:
                         description: |-
                           letter Alpha2 ISO codes. Traffic from a redirected country will connect to the cheapest possible node in North America or Europe.
@@ -1911,11 +1977,6 @@ spec:
                     description: |-
                       (String) The region name of the bucket used to authenticate the requests.
                       The region name of the bucket used to authenticate the requests.
-                    type: string
-                  s3AuthSecret:
-                    description: |-
-                      (String) The secret key used to authenticate the requests.
-                      The secret key used to authenticate the requests.
                     type: string
                   safehopConnectionTimeout:
                     description: |-

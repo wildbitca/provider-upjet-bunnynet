@@ -384,9 +384,9 @@ type PullzoneInitParameters struct {
 	// The server address for log forwarding.
 	LogForwardServer *string `json:"logForwardServer,omitempty" tf:"log_forward_server,omitempty"`
 
-	// (String) The token used for log forwarding authentication.
+	// (String, Sensitive) The token used for log forwarding authentication.
 	// The token used for log forwarding authentication.
-	LogForwardToken *string `json:"logForwardToken,omitempty" tf:"log_forward_token,omitempty"`
+	LogForwardTokenSecretRef *v2.LocalSecretKeySelector `json:"logForwardTokenSecretRef,omitempty" tf:"-"`
 
 	// (Boolean) Indicates whether log storage is enabled.
 	// Indicates whether log storage is enabled.
@@ -530,9 +530,9 @@ type PullzoneInitParameters struct {
 	// The region name of the bucket used to authenticate the requests.
 	S3AuthRegion *string `json:"s3AuthRegion,omitempty" tf:"s3_auth_region,omitempty"`
 
-	// (String) The secret key used to authenticate the requests.
+	// (String, Sensitive) The secret key used to authenticate the requests.
 	// The secret key used to authenticate the requests.
-	S3AuthSecret *string `json:"s3AuthSecret,omitempty" tf:"s3_auth_secret,omitempty"`
+	S3AuthSecretSecretRef *v2.LocalSecretKeySelector `json:"s3AuthSecretSecretRef,omitempty" tf:"-"`
 
 	// (Number) The amount of seconds to wait when connecting to the origin. Otherwise the request will fail or retry.
 	// The amount of seconds to wait when connecting to the origin. Otherwise the request will fail or retry.
@@ -770,10 +770,6 @@ type PullzoneObservation struct {
 	// The server address for log forwarding.
 	LogForwardServer *string `json:"logForwardServer,omitempty" tf:"log_forward_server,omitempty"`
 
-	// (String) The token used for log forwarding authentication.
-	// The token used for log forwarding authentication.
-	LogForwardToken *string `json:"logForwardToken,omitempty" tf:"log_forward_token,omitempty"`
-
 	// (Boolean) Indicates whether log storage is enabled.
 	// Indicates whether log storage is enabled.
 	LogStorageEnabled *bool `json:"logStorageEnabled,omitempty" tf:"log_storage_enabled,omitempty"`
@@ -915,10 +911,6 @@ type PullzoneObservation struct {
 	// (String) The region name of the bucket used to authenticate the requests.
 	// The region name of the bucket used to authenticate the requests.
 	S3AuthRegion *string `json:"s3AuthRegion,omitempty" tf:"s3_auth_region,omitempty"`
-
-	// (String) The secret key used to authenticate the requests.
-	// The secret key used to authenticate the requests.
-	S3AuthSecret *string `json:"s3AuthSecret,omitempty" tf:"s3_auth_secret,omitempty"`
 
 	// (Number) The amount of seconds to wait when connecting to the origin. Otherwise the request will fail or retry.
 	// The amount of seconds to wait when connecting to the origin. Otherwise the request will fail or retry.
@@ -1188,10 +1180,10 @@ type PullzoneParameters struct {
 	// +kubebuilder:validation:Optional
 	LogForwardServer *string `json:"logForwardServer,omitempty" tf:"log_forward_server,omitempty"`
 
-	// (String) The token used for log forwarding authentication.
+	// (String, Sensitive) The token used for log forwarding authentication.
 	// The token used for log forwarding authentication.
 	// +kubebuilder:validation:Optional
-	LogForwardToken *string `json:"logForwardToken,omitempty" tf:"log_forward_token,omitempty"`
+	LogForwardTokenSecretRef *v2.LocalSecretKeySelector `json:"logForwardTokenSecretRef,omitempty" tf:"-"`
 
 	// (Boolean) Indicates whether log storage is enabled.
 	// Indicates whether log storage is enabled.
@@ -1371,10 +1363,10 @@ type PullzoneParameters struct {
 	// +kubebuilder:validation:Optional
 	S3AuthRegion *string `json:"s3AuthRegion,omitempty" tf:"s3_auth_region,omitempty"`
 
-	// (String) The secret key used to authenticate the requests.
+	// (String, Sensitive) The secret key used to authenticate the requests.
 	// The secret key used to authenticate the requests.
 	// +kubebuilder:validation:Optional
-	S3AuthSecret *string `json:"s3AuthSecret,omitempty" tf:"s3_auth_secret,omitempty"`
+	S3AuthSecretSecretRef *v2.LocalSecretKeySelector `json:"s3AuthSecretSecretRef,omitempty" tf:"-"`
 
 	// (Number) The amount of seconds to wait when connecting to the origin. Otherwise the request will fail or retry.
 	// The amount of seconds to wait when connecting to the origin. Otherwise the request will fail or retry.
@@ -1465,6 +1457,10 @@ type RoutingInitParameters struct {
 	// +listType=set
 	Filters []*string `json:"filters,omitempty" tf:"filters,omitempty"`
 
+	// (String) Options: DualStack, DualStackPreferIPv6, IPv4Only, IPv6Only
+	// Options: `DualStack`, `DualStackPreferIPv6`, `IPv4Only`, `IPv6Only`
+	IPFamily *string `json:"ipFamily,omitempty" tf:"ip_family,omitempty"`
+
 	// letter Alpha2 ISO codes. Traffic from a redirected country will connect to the cheapest possible node in North America or Europe.
 	// The list of budget redirected countries with the two-letter Alpha2 ISO codes. Traffic from a redirected country will connect to the cheapest possible node in North America or Europe.
 	// +listType=set
@@ -1491,6 +1487,10 @@ type RoutingObservation struct {
 	// Options: `all`, `eea`, `eu`, `scripting`
 	// +listType=set
 	Filters []*string `json:"filters,omitempty" tf:"filters,omitempty"`
+
+	// (String) Options: DualStack, DualStackPreferIPv6, IPv4Only, IPv6Only
+	// Options: `DualStack`, `DualStackPreferIPv6`, `IPv4Only`, `IPv6Only`
+	IPFamily *string `json:"ipFamily,omitempty" tf:"ip_family,omitempty"`
 
 	// letter Alpha2 ISO codes. Traffic from a redirected country will connect to the cheapest possible node in North America or Europe.
 	// The list of budget redirected countries with the two-letter Alpha2 ISO codes. Traffic from a redirected country will connect to the cheapest possible node in North America or Europe.
@@ -1520,6 +1520,11 @@ type RoutingParameters struct {
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	Filters []*string `json:"filters,omitempty" tf:"filters,omitempty"`
+
+	// (String) Options: DualStack, DualStackPreferIPv6, IPv4Only, IPv6Only
+	// Options: `DualStack`, `DualStackPreferIPv6`, `IPv4Only`, `IPv6Only`
+	// +kubebuilder:validation:Optional
+	IPFamily *string `json:"ipFamily,omitempty" tf:"ip_family,omitempty"`
 
 	// letter Alpha2 ISO codes. Traffic from a redirected country will connect to the cheapest possible node in North America or Europe.
 	// The list of budget redirected countries with the two-letter Alpha2 ISO codes. Traffic from a redirected country will connect to the cheapest possible node in North America or Europe.

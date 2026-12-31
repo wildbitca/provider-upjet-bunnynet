@@ -19,6 +19,10 @@ type ZoneInitParameters struct {
 	// The file path for a custom 404 error page.
 	Custom404FilePath *string `json:"custom404FilePath,omitempty" tf:"custom_404_file_path,omitempty"`
 
+	// (Boolean) Indicates whether the storage zone can be accessed over FTP. When not set, new storage zones have FTP disabled and existing storage zones keep their current setting.
+	// Indicates whether the storage zone can be accessed over FTP. When not set, new storage zones have FTP disabled and existing storage zones keep their current setting.
+	FtpEnabled *bool `json:"ftpEnabled,omitempty" tf:"ftp_enabled,omitempty"`
+
 	// (String) The name of the storage zone.
 	// The name of the storage zone.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -35,6 +39,10 @@ type ZoneInitParameters struct {
 	// (Boolean) Indicates whether to rewrite 404 errors to 200 status.
 	// Indicates whether to rewrite 404 errors to 200 status.
 	Rewrite404To200 *bool `json:"rewrite404To200,omitempty" tf:"rewrite_404_to_200,omitempty"`
+
+	// (Boolean) Indicates whether the storage zone can be accessed over SFTP. When not set, new storage zones have SFTP disabled and existing storage zones keep their current setting.
+	// Indicates whether the storage zone can be accessed over SFTP. When not set, new storage zones have SFTP disabled and existing storage zones keep their current setting.
+	SftpEnabled *bool `json:"sftpEnabled,omitempty" tf:"sftp_enabled,omitempty"`
 
 	// (String) Options: S3, Standard
 	// Options: `S3`, `Standard`
@@ -54,6 +62,10 @@ type ZoneObservation struct {
 	// (String) The date when the zone was last modified.
 	// The date when the zone was last modified.
 	DateModified *string `json:"dateModified,omitempty" tf:"date_modified,omitempty"`
+
+	// (Boolean) Indicates whether the storage zone can be accessed over FTP. When not set, new storage zones have FTP disabled and existing storage zones keep their current setting.
+	// Indicates whether the storage zone can be accessed over FTP. When not set, new storage zones have FTP disabled and existing storage zones keep their current setting.
+	FtpEnabled *bool `json:"ftpEnabled,omitempty" tf:"ftp_enabled,omitempty"`
 
 	// (String) The hostname for accessing the storage zone over HTTP API.
 	// The hostname for accessing the storage zone over HTTP API.
@@ -83,6 +95,10 @@ type ZoneObservation struct {
 	// Indicates whether to rewrite 404 errors to 200 status.
 	Rewrite404To200 *bool `json:"rewrite404To200,omitempty" tf:"rewrite_404_to_200,omitempty"`
 
+	// (Boolean) Indicates whether the storage zone can be accessed over SFTP. When not set, new storage zones have SFTP disabled and existing storage zones keep their current setting.
+	// Indicates whether the storage zone can be accessed over SFTP. When not set, new storage zones have SFTP disabled and existing storage zones keep their current setting.
+	SftpEnabled *bool `json:"sftpEnabled,omitempty" tf:"sftp_enabled,omitempty"`
+
 	// (String) Options: S3, Standard
 	// Options: `S3`, `Standard`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
@@ -98,6 +114,11 @@ type ZoneParameters struct {
 	// The file path for a custom 404 error page.
 	// +kubebuilder:validation:Optional
 	Custom404FilePath *string `json:"custom404FilePath,omitempty" tf:"custom_404_file_path,omitempty"`
+
+	// (Boolean) Indicates whether the storage zone can be accessed over FTP. When not set, new storage zones have FTP disabled and existing storage zones keep their current setting.
+	// Indicates whether the storage zone can be accessed over FTP. When not set, new storage zones have FTP disabled and existing storage zones keep their current setting.
+	// +kubebuilder:validation:Optional
+	FtpEnabled *bool `json:"ftpEnabled,omitempty" tf:"ftp_enabled,omitempty"`
 
 	// (String) The name of the storage zone.
 	// The name of the storage zone.
@@ -119,6 +140,11 @@ type ZoneParameters struct {
 	// Indicates whether to rewrite 404 errors to 200 status.
 	// +kubebuilder:validation:Optional
 	Rewrite404To200 *bool `json:"rewrite404To200,omitempty" tf:"rewrite_404_to_200,omitempty"`
+
+	// (Boolean) Indicates whether the storage zone can be accessed over SFTP. When not set, new storage zones have SFTP disabled and existing storage zones keep their current setting.
+	// Indicates whether the storage zone can be accessed over SFTP. When not set, new storage zones have SFTP disabled and existing storage zones keep their current setting.
+	// +kubebuilder:validation:Optional
+	SftpEnabled *bool `json:"sftpEnabled,omitempty" tf:"sftp_enabled,omitempty"`
 
 	// (String) Options: S3, Standard
 	// Options: `S3`, `Standard`

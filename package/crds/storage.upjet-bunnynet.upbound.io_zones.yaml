@@ -78,6 +78,11 @@ spec:
                       (String) The file path for a custom 404 error page.
                       The file path for a custom 404 error page.
                     type: string
+                  ftpEnabled:
+                    description: |-
+                      (Boolean) Indicates whether the storage zone can be accessed over FTP. When not set, new storage zones have FTP disabled and existing storage zones keep their current setting.
+                      Indicates whether the storage zone can be accessed over FTP. When not set, new storage zones have FTP disabled and existing storage zones keep their current setting.
+                    type: boolean
                   name:
                     description: |-
                       (String) The name of the storage zone.
@@ -100,6 +105,11 @@ spec:
                     description: |-
                       (Boolean) Indicates whether to rewrite 404 errors to 200 status.
                       Indicates whether to rewrite 404 errors to 200 status.
+                    type: boolean
+                  sftpEnabled:
+                    description: |-
+                      (Boolean) Indicates whether the storage zone can be accessed over SFTP. When not set, new storage zones have SFTP disabled and existing storage zones keep their current setting.
+                      Indicates whether the storage zone can be accessed over SFTP. When not set, new storage zones have SFTP disabled and existing storage zones keep their current setting.
                     type: boolean
                   type:
                     description: |-
@@ -130,6 +140,11 @@ spec:
                       (String) The file path for a custom 404 error page.
                       The file path for a custom 404 error page.
                     type: string
+                  ftpEnabled:
+                    description: |-
+                      (Boolean) Indicates whether the storage zone can be accessed over FTP. When not set, new storage zones have FTP disabled and existing storage zones keep their current setting.
+                      Indicates whether the storage zone can be accessed over FTP. When not set, new storage zones have FTP disabled and existing storage zones keep their current setting.
+                    type: boolean
                   name:
                     description: |-
                       (String) The name of the storage zone.
@@ -152,6 +167,11 @@ spec:
                     description: |-
                       (Boolean) Indicates whether to rewrite 404 errors to 200 status.
                       Indicates whether to rewrite 404 errors to 200 status.
+                    type: boolean
+                  sftpEnabled:
+                    description: |-
+                      (Boolean) Indicates whether the storage zone can be accessed over SFTP. When not set, new storage zones have SFTP disabled and existing storage zones keep their current setting.
+                      Indicates whether the storage zone can be accessed over SFTP. When not set, new storage zones have SFTP disabled and existing storage zones keep their current setting.
                     type: boolean
                   type:
                     description: |-
@@ -278,6 +298,11 @@ spec:
                       (String) The date when the zone was last modified.
                       The date when the zone was last modified.
                     type: string
+                  ftpEnabled:
+                    description: |-
+                      (Boolean) Indicates whether the storage zone can be accessed over FTP. When not set, new storage zones have FTP disabled and existing storage zones keep their current setting.
+                      Indicates whether the storage zone can be accessed over FTP. When not set, new storage zones have FTP disabled and existing storage zones keep their current setting.
+                    type: boolean
                   hostname:
                     description: |-
                       (String) The hostname for accessing the storage zone over HTTP API.
@@ -313,6 +338,11 @@ spec:
                     description: |-
                       (Boolean) Indicates whether to rewrite 404 errors to 200 status.
                       Indicates whether to rewrite 404 errors to 200 status.
+                    type: boolean
+                  sftpEnabled:
+                    description: |-
+                      (Boolean) Indicates whether the storage zone can be accessed over SFTP. When not set, new storage zones have SFTP disabled and existing storage zones keep their current setting.
+                      Indicates whether the storage zone can be accessed over SFTP. When not set, new storage zones have SFTP disabled and existing storage zones keep their current setting.
                     type: boolean
                   type:
                     description: |-

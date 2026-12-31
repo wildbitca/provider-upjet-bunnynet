@@ -19,9 +19,9 @@ type HostnameInitParameters struct {
 	// The certificate for the hostname, in PEM format. ***Important***: the Bunny API will not return the certificate data, so you'll have to make sure you're importing the correct certificate.
 	Certificate *string `json:"certificate,omitempty" tf:"certificate,omitempty"`
 
-	// (String) The certificate private key for the hostname, in PEM format. Important: the Bunny API will not return the certificate key, so you'll have to make sure you're importing the correct certificate key.
+	// (String, Sensitive) The certificate private key for the hostname, in PEM format. Important: the Bunny API will not return the certificate key, so you'll have to make sure you're importing the correct certificate key.
 	// The certificate private key for the hostname, in PEM format. ***Important***: the Bunny API will not return the certificate key, so you'll have to make sure you're importing the correct certificate key.
-	CertificateKey *string `json:"certificateKey,omitempty" tf:"certificate_key,omitempty"`
+	CertificateKeySecretRef *v2.LocalSecretKeySelector `json:"certificateKeySecretRef,omitempty" tf:"-"`
 
 	// (Boolean) Indicates whether SSL should be enforced for the hostname.
 	// Indicates whether SSL should be enforced for the hostname.
@@ -45,10 +45,6 @@ type HostnameObservation struct {
 	// (String) The certificate for the hostname, in PEM format. Important: the Bunny API will not return the certificate data, so you'll have to make sure you're importing the correct certificate.
 	// The certificate for the hostname, in PEM format. ***Important***: the Bunny API will not return the certificate data, so you'll have to make sure you're importing the correct certificate.
 	Certificate *string `json:"certificate,omitempty" tf:"certificate,omitempty"`
-
-	// (String) The certificate private key for the hostname, in PEM format. Important: the Bunny API will not return the certificate key, so you'll have to make sure you're importing the correct certificate key.
-	// The certificate private key for the hostname, in PEM format. ***Important***: the Bunny API will not return the certificate key, so you'll have to make sure you're importing the correct certificate key.
-	CertificateKey *string `json:"certificateKey,omitempty" tf:"certificate_key,omitempty"`
 
 	// (Boolean) Indicates whether SSL should be enforced for the hostname.
 	// Indicates whether SSL should be enforced for the hostname.
@@ -81,10 +77,10 @@ type HostnameParameters struct {
 	// +kubebuilder:validation:Optional
 	Certificate *string `json:"certificate,omitempty" tf:"certificate,omitempty"`
 
-	// (String) The certificate private key for the hostname, in PEM format. Important: the Bunny API will not return the certificate key, so you'll have to make sure you're importing the correct certificate key.
+	// (String, Sensitive) The certificate private key for the hostname, in PEM format. Important: the Bunny API will not return the certificate key, so you'll have to make sure you're importing the correct certificate key.
 	// The certificate private key for the hostname, in PEM format. ***Important***: the Bunny API will not return the certificate key, so you'll have to make sure you're importing the correct certificate key.
 	// +kubebuilder:validation:Optional
-	CertificateKey *string `json:"certificateKey,omitempty" tf:"certificate_key,omitempty"`
+	CertificateKeySecretRef *v2.LocalSecretKeySelector `json:"certificateKeySecretRef,omitempty" tf:"-"`
 
 	// (Boolean) Indicates whether SSL should be enforced for the hostname.
 	// Indicates whether SSL should be enforced for the hostname.

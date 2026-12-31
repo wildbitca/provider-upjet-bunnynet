@@ -185,11 +185,6 @@ spec:
                       (String) The code of the script.
                       The code of the script.
                     type: string
-                  deploymentKey:
-                    description: |-
-                      (String) The deployment key for the script.
-                      The deployment key for the script.
-                    type: string
                   id:
                     description: (Number) The ID of the script.
                     type: string

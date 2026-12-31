@@ -9,6 +9,7 @@
 package v1alpha1
 
 import (
+	"github.com/crossplane/crossplane/apis/v2/core/v2"
 	runtime "k8s.io/apimachinery/pkg/runtime"
 )
 
@@ -1166,9 +1167,9 @@ func (in *HostnameInitParameters) DeepCopyInto(out *HostnameInitParameters) {
 		*out = new(string)
 		**out = **in
 	}
-	if in.CertificateKey != nil {
-		in, out := &in.CertificateKey, &out.CertificateKey
-		*out = new(string)
+	if in.CertificateKeySecretRef != nil {
+		in, out := &in.CertificateKeySecretRef, &out.CertificateKeySecretRef
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 	if in.ForceSSL != nil {
@@ -1243,11 +1244,6 @@ func (in *HostnameObservation) DeepCopyInto(out *HostnameObservation) {
 		*out = new(string)
 		**out = **in
 	}
-	if in.CertificateKey != nil {
-		in, out := &in.CertificateKey, &out.CertificateKey
-		*out = new(string)
-		**out = **in
-	}
 	if in.ForceSSL != nil {
 		in, out := &in.ForceSSL, &out.ForceSSL
 		*out = new(bool)
@@ -1298,9 +1294,9 @@ func (in *HostnameParameters) DeepCopyInto(out *HostnameParameters) {
 		*out = new(string)
 		**out = **in
 	}
-	if in.CertificateKey != nil {
-		in, out := &in.CertificateKey, &out.CertificateKey
-		*out = new(string)
+	if in.CertificateKeySecretRef != nil {
+		in, out := &in.CertificateKeySecretRef, &out.CertificateKeySecretRef
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 	if in.ForceSSL != nil {
@@ -2498,9 +2494,9 @@ func (in *PullzoneInitParameters) DeepCopyInto(out *PullzoneInitParameters) {
 		*out = new(string)
 		**out = **in
 	}
-	if in.LogForwardToken != nil {
-		in, out := &in.LogForwardToken, &out.LogForwardToken
-		*out = new(string)
+	if in.LogForwardTokenSecretRef != nil {
+		in, out := &in.LogForwardTokenSecretRef, &out.LogForwardTokenSecretRef
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 	if in.LogStorageEnabled != nil {
@@ -2683,9 +2679,9 @@ func (in *PullzoneInitParameters) DeepCopyInto(out *PullzoneInitParameters) {
 		*out = new(string)
 		**out = **in
 	}
-	if in.S3AuthSecret != nil {
-		in, out := &in.S3AuthSecret, &out.S3AuthSecret
-		*out = new(string)
+	if in.S3AuthSecretSecretRef != nil {
+		in, out := &in.S3AuthSecretSecretRef, &out.S3AuthSecretSecretRef
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 	if in.SafehopConnectionTimeout != nil {
@@ -3081,11 +3077,6 @@ func (in *PullzoneObservation) DeepCopyInto(out *PullzoneObservation) {
 		*out = new(string)
 		**out = **in
 	}
-	if in.LogForwardToken != nil {
-		in, out := &in.LogForwardToken, &out.LogForwardToken
-		*out = new(string)
-		**out = **in
-	}
 	if in.LogStorageEnabled != nil {
 		in, out := &in.LogStorageEnabled, &out.LogStorageEnabled
 		*out = new(bool)
@@ -3263,11 +3254,6 @@ func (in *PullzoneObservation) DeepCopyInto(out *PullzoneObservation) {
 	}
 	if in.S3AuthRegion != nil {
 		in, out := &in.S3AuthRegion, &out.S3AuthRegion
-		*out = new(string)
-		**out = **in
-	}
-	if in.S3AuthSecret != nil {
-		in, out := &in.S3AuthSecret, &out.S3AuthSecret
 		*out = new(string)
 		**out = **in
 	}
@@ -3622,9 +3608,9 @@ func (in *PullzoneParameters) DeepCopyInto(out *PullzoneParameters) {
 		*out = new(string)
 		**out = **in
 	}
-	if in.LogForwardToken != nil {
-		in, out := &in.LogForwardToken, &out.LogForwardToken
-		*out = new(string)
+	if in.LogForwardTokenSecretRef != nil {
+		in, out := &in.LogForwardTokenSecretRef, &out.LogForwardTokenSecretRef
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 	if in.LogStorageEnabled != nil {
@@ -3807,9 +3793,9 @@ func (in *PullzoneParameters) DeepCopyInto(out *PullzoneParameters) {
 		*out = new(string)
 		**out = **in
 	}
-	if in.S3AuthSecret != nil {
-		in, out := &in.S3AuthSecret, &out.S3AuthSecret
-		*out = new(string)
+	if in.S3AuthSecretSecretRef != nil {
+		in, out := &in.S3AuthSecretSecretRef, &out.S3AuthSecretSecretRef
+		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
 	if in.SafehopConnectionTimeout != nil {
@@ -4319,6 +4305,11 @@ func (in *RoutingInitParameters) DeepCopyInto(out *RoutingInitParameters) {
 			}
 		}
 	}
+	if in.IPFamily != nil {
+		in, out := &in.IPFamily, &out.IPFamily
+		*out = new(string)
+		**out = **in
+	}
 	if in.RedirectedCountries != nil {
 		in, out := &in.RedirectedCountries, &out.RedirectedCountries
 		*out = make([]*string, len(*in))
@@ -4383,6 +4374,11 @@ func (in *RoutingObservation) DeepCopyInto(out *RoutingObservation) {
 			}
 		}
 	}
+	if in.IPFamily != nil {
+		in, out := &in.IPFamily, &out.IPFamily
+		*out = new(string)
+		**out = **in
+	}
 	if in.RedirectedCountries != nil {
 		in, out := &in.RedirectedCountries, &out.RedirectedCountries
 		*out = make([]*string, len(*in))
@@ -4446,6 +4442,11 @@ func (in *RoutingParameters) DeepCopyInto(out *RoutingParameters) {
 				**out = **in
 			}
 		}
+	}
+	if in.IPFamily != nil {
+		in, out := &in.IPFamily, &out.IPFamily
+		*out = new(string)
+		**out = **in
 	}
 	if in.RedirectedCountries != nil {
 		in, out := &in.RedirectedCountries, &out.RedirectedCountries

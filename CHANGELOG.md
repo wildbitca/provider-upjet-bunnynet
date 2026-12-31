@@ -7,6 +7,64 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Wraps `BunnyWay/bunnynet` Terraform provider `v0.21.1` (from `v0.20.2`). No
+resources were added, removed or renamed. Four fields are now sensitive
+upstream, which changes the CRD shape, so the next release is a major one.
+
+### Security
+
+- Upstream `v0.21.0` stops writing credentials (storage zone and sub-user
+  passwords, pull zone secrets, registry tokens, compute script deployment keys)
+  to provider logs at `INFO`, `DEBUG` and `TRACE` level. If you ran the provider
+  with debug logging, review retained logs and rotate exposed credentials.
+
+### Added
+
+- `Pullzone`: `routing.ipFamily` (defaults to `DualStack`).
+- `Zone` (storage): `ftpEnabled` and `sftpEnabled`.
+
+### Changed
+
+- New pull zones no longer enable TLS 1.0 and TLS 1.1 by default. Set
+  `tlsSupport` if you need them; existing resources keep the value recorded in
+  `spec.forProvider`.
+- Upstream now rejects `permacacheStoragezone` together with
+  `originshieldEnabled`, and `origin.forwardHostHeader: true` on a storage zone
+  origin. These are Terraform configuration validators; avoid both
+  combinations.
+- Dependencies shipping since `v1.1.1`: `crossplane-runtime` 2.4.3 to 2.5.0,
+  `crossplane/apis` 2.4.3 to 2.6.0-rc.0, `k8s.io/*` 0.37.2 to 0.37.3, and the
+  `alpine` base image 3.23.3 to 3.24.4.
+
+### Backwards compatibility breaks
+
+Applies to both the cluster-scoped and namespaced APIs:
+
+- `Pullzone`: `spec.forProvider.logForwardToken` and `s3AuthSecret` (also under
+  `initProvider`) are replaced by `logForwardTokenSecretRef` and
+  `s3AuthSecretSecretRef`; both leave `status.atProvider`.
+- `Hostname`: `certificateKey` is replaced by `certificateKeySecretRef` and
+  leaves `status.atProvider`.
+- `Script` (compute): `status.atProvider.deploymentKey` is removed; read it from
+  the connection secret (`writeConnectionSecretToRef`).
+- `Pullzone`: `tokenAuthIpValidation: true` now requires `routing.ipFamily` to be
+  `IPv4Only` or `IPv6Only`. The default, `DualStack`, is rejected by a new
+  upstream validator.
+
+### Migration
+
+Before upgrading, put each plain value you set on these fields into a `Secret`
+and reference it with the matching `*SecretRef` field. The old fields are pruned
+from stored objects. Upstream defaults `s3_auth_secret` and `certificate_key` to
+an empty string, so a resource that sets `s3AuthSecret` or `certificateKey` and
+is not migrated can have the remote value cleared.
+
+For each `Pullzone` with `tokenAuthIpValidation: true`, set
+`spec.forProvider.routing.ipFamily` to `IPv4Only` or `IPv6Only` right after
+upgrading (the field does not exist in `v1.1.1`), or set
+`tokenAuthIpValidation: false` to stay on `DualStack`. The resource does not
+reconcile until you do one of the two.
+
 ## [1.0.0] - 2026-10-29
 
 First stable release of the family. Upgrades the toolchain and the wrapped

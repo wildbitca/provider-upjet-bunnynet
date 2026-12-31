@@ -32,9 +32,18 @@ upstream, which changes the CRD shape, so the next release is a major one.
   `originshieldEnabled`, and `origin.forwardHostHeader: true` on a storage zone
   origin. These are Terraform configuration validators; avoid both
   combinations.
-- Dependencies shipping since `v1.1.1`: `crossplane-runtime` 2.4.3 to 2.5.0,
-  `crossplane/apis` 2.4.3 to 2.6.0-rc.0, `k8s.io/*` 0.37.2 to 0.37.3, and the
-  `alpine` base image 3.23.3 to 3.24.4.
+- Dependencies shipping since `v1.1.1`: `crossplane-runtime` 2.4.3 to 2.5.1,
+  `crossplane/apis` 2.4.3 to 2.6.0-rc.0, `k8s.io/*` 0.37.2 to 0.37.4, `grpc` to
+  1.86.0, OpenTelemetry to 1.48.0, `mergo` to 1.1.0, `afero` to 1.16.1,
+  `x/tools` to 0.54.0, and the `alpine` base image 3.23.3 to 3.25.1.
+- Go moves from 1.27.4 to 1.27.5, OpenTofu from 1.13.9 to 1.13.14,
+  golangci-lint from 2.15.0 to 2.16.0 and Docker Buildx (release workflow) from
+  0.30.1 to 0.39.1.
+- Build and test tooling: the `build/` submodule moves to `crossplane/build`
+  748c24dd, the Crossplane CLI moves from 2.1.3 to 2.5.1 (now downloaded from
+  `cli.crossplane.io`) and end-to-end tests run Crossplane 2.5.0 on kind 0.33.0.
+- CI: pinned GitHub Actions are updated, including `golangci-lint-action` to
+  v10.0.0 (a major bump), and `goimports` moves from 0.42.0 to 0.54.0.
 
 ### Backwards compatibility breaks
 
